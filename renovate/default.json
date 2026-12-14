@@ -192,13 +192,14 @@
       "groupName": "Go toolchain"
     },
     {
-      "description": "The golang build image joins the group under its short name and when a Dockerfile addresses it through a registry (docker.io/library/golang, or a mirror's .../library/golang). Renovate keeps the registry in the dependency name, so the short name alone does not match it. The toolchain rules below match both forms for the same reason.",
+      "description": "The golang build image joins the group under its short name and when a Dockerfile addresses it through a registry (docker.io/golang, docker.io/library/golang, or a mirror's .../library/golang). Renovate keeps the registry in the dependency name, so the short name alone does not match it. The toolchain rules below match both forms for the same reason.",
       "matchManagers": [
         "dockerfile"
       ],
       "matchDepNames": [
         "golang",
-        "/\\/library\\/golang$/"
+        "/\\/library\\/golang$/",
+        "/^(index\\.)?docker\\.io\\/golang$/"
       ],
       "groupName": "Go toolchain"
     },
@@ -210,7 +211,8 @@
         "rust",
         "node",
         "python",
-        "/\\/library\\/(golang|rust|node|python)$/"
+        "/\\/library\\/(golang|rust|node|python)$/",
+        "/^(index\\.)?docker\\.io\\/(golang|rust|node|python)$/"
       ],
       "matchUpdateTypes": [
         "minor",
@@ -227,7 +229,8 @@
       "matchDepNames": [
         "go",
         "golang",
-        "/\\/library\\/golang$/"
+        "/\\/library\\/golang$/",
+        "/^(index\\.)?docker\\.io\\/golang$/"
       ],
       "matchUpdateTypes": [
         "patch"
@@ -272,7 +275,8 @@
         "rust",
         "node",
         "python",
-        "/\\/library\\/(golang|rust|node|python)$/"
+        "/\\/library\\/(golang|rust|node|python)$/",
+        "/^(index\\.)?docker\\.io\\/(golang|rust|node|python)$/"
       ],
       "separateMinorPatch": true
     },
